@@ -5,8 +5,8 @@ field of the checker YAML.
 Sources:
 
 * `cpp`, `csharp`, `fortran`, `haskell`, `java`, `ocaml`, `python`, `rust`,
-  `solidity`, `tex`: [Devicon](https://github.com/devicons/devicon) v2.16.0
-  (MIT license), the `-original` variants.
+  `scala`, `solidity`, `tex`: [Devicon](https://github.com/devicons/devicon)
+  v2.16.0 (MIT license), the `-original` variants.
 * `aver`: `docs/logo-mark-light.svg` from
   [jasisz/aver](https://github.com/jasisz/aver) (MIT license).
 * `vow`: the icon from [vow-lang.com](https://vow-lang.com), scaled to 64×64.
