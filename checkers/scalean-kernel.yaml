@@ -1,12 +1,13 @@
 description: |
   [**scalean-kernel**](https://github.com/RIvance/scalean-kernel) is an independent Lean 4 kernel
-  in Scala 3, written in a functional style over immutable terms. Recursors are re-derived and must
+  in Scala 3, written in a functional style over immutable terms. It type-checks by normalization
+  by evaluation and checks independent declarations in parallel. Recursors are re-derived and must
   match the export exactly. Universe levels are compared by a complete decision procedure, so it
-  accepts some valid declarations that the official kernel rejects. Single-threaded.
+  accepts some valid declarations that the official kernel rejects.
 language: scala
 url: https://github.com/RIvance/scalean-kernel
 ref: master
-rev: 616740298b7a416bce7495a81e39a43e561154a9
+rev: 29fdd99d53607a3aa8462be043e5ad9025f81039
 
 # Collects the runtime classpath in arena-lib/, so that `run` needs only `java`.
 build: |
