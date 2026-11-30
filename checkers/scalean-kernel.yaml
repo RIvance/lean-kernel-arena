@@ -23,7 +23,8 @@ build: |
   }
   EOF
   sbt --server -batch -no-colors compile arenaLib
+threads: 4
 # Exit 3 if the build is missing, since a JVM that cannot start exits with 1 (a rejection).
 run: |
   test -d arena-lib || exit 3
-  exec java -XX:MaxRAMPercentage=75 -cp 'arena-lib/*' scalean.cli.Main "$IN"
+  exec java -XX:MaxRAMPercentage=75 -cp 'arena-lib/*' scalean.cli.Main --jobs 4 "$IN"
