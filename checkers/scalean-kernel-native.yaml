@@ -6,7 +6,7 @@ description: |
 language: scala
 url: https://github.com/RIvance/scalean-kernel
 ref: master
-rev: 29fdd99d53607a3aa8462be043e5ad9025f81039
+rev: 79990fdaca1ee1aa1661896ed870431223d0cf43
 
 # The flake's development shell provides JDK 21, Gradle and GraalVM.
 build: nix develop path:. --command gradle --no-daemon nativeCompile
