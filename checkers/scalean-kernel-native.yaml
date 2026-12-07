@@ -1,0 +1,17 @@
+description: |
+  [**scalean-kernel**](https://github.com/RIvance/scalean-kernel) compiled ahead of time to a
+  native executable with GraalVM Native Image, from the same sources and revision as
+  `scalean-kernel`. It type-checks by normalization by evaluation and checks independent
+  declarations in parallel; it has no JVM start-up or warm-up.
+language: scala
+url: https://github.com/RIvance/scalean-kernel
+ref: master
+rev: de58f7afa141f0d5213a64f8b4e13e558de86785
+
+# The flake's development shell provides JDK 21, Gradle and GraalVM.
+build: nix develop path:. --command gradle --no-daemon nativeCompile
+threads: 4
+# Exit 3 if the build is missing, since a missing executable would otherwise exit with 127.
+run: |
+  test -x build/native/nativeCompile/scalean || exit 3
+  exec build/native/nativeCompile/scalean --jobs 4 "$IN"

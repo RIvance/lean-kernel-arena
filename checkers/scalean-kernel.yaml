@@ -1,0 +1,32 @@
+description: |
+  [**scalean-kernel**](https://github.com/RIvance/scalean-kernel) is an independent Lean 4 kernel
+  in Scala 3, written in a functional style over immutable terms. It type-checks by normalization
+  by evaluation and checks independent declarations in parallel. Recursors are re-derived and must
+  match the export exactly. Universe levels are compared by a complete decision procedure, so it
+  accepts some valid declarations that the official kernel rejects.
+language: scala
+url: https://github.com/RIvance/scalean-kernel
+ref: master
+rev: de58f7afa141f0d5213a64f8b4e13e558de86785
+
+# Collects the runtime classpath in arena-lib/, so that `run` needs only `java`.
+build: |
+  cat > arena-lib.sbt <<'EOF'
+  Compile / scalacOptions ++= Seq("-opt", "-opt-inline:**")
+
+  TaskKey[Unit]("arenaLib") := Def.uncached {
+    val converter = fileConverter.value
+    val lib = file("arena-lib")
+    IO.delete(lib)
+    (Runtime / fullClasspathAsJars).value.foreach { entry =>
+      val jar = converter.toPath(entry.data).toFile
+      IO.copyFile(jar, lib / jar.getName)
+    }
+  }
+  EOF
+  sbt --server -batch -no-colors compile arenaLib
+threads: 4
+# Exit 3 if the build is missing, since a JVM that cannot start exits with 1 (a rejection).
+run: |
+  test -d arena-lib || exit 3
+  exec java -Xmx16g -XX:+UseParallelGC -cp 'arena-lib/*' scalean.cli.Main --jobs 4 "$IN"
