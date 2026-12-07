@@ -97,6 +97,7 @@ LANGUAGES = {
     "ocaml": ("OCaml", "ocaml.svg"),
     "python": ("Python", "python.svg"),
     "rust": ("Rust", "rust.svg"),
+    "scala": ("Scala", "scala.svg"),
     "solidity": ("Solidity", "solidity.svg"),
     "tex": ("TeX", "tex.svg"),
     "vow": ("Vow", "vow.png"),
